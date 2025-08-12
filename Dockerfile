@@ -27,8 +27,5 @@ RUN uv sync --frozen
 # Create data and output directories
 RUN mkdir -p data output
 
-# Copy environment template (actual .env should be mounted or provided at runtime)
-COPY .env.template .env.template
-
 # Set the default command
 CMD ["uv", "run", "main.py"]
