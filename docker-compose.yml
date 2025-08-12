@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  muntagnabot:
+    build: 
+      context: .
+      platforms:
+        - linux/arm64
+        - linux/arm/v7
+        - linux/amd64
+    container_name: muntagnabot
+    restart: unless-stopped
+    env_file:
+      - .env  # This file should exist locally but not be committed to git
+    # Alternative: Set environment variables directly
+    # environment:
+    #   - BOT_TOKEN=${BOT_TOKEN}
+    #   - CHANNEL_ID=${CHANNEL_ID}
+    volumes:
+      # Mount data and output directories to persist data
+      - ./data:/app/data
+      - ./output:/app/output
+      # Mount .env file if you prefer file-based config
+      - ./.env:/app/.env:ro
+    # Uncomment the following lines if you need to expose ports
+    # ports:
+    #   - "8000:8000"
+    
+    # Memory limit for Raspberry Pi (adjust as needed)
+    mem_limit: 512m
+    
+    # Optional: Add health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
